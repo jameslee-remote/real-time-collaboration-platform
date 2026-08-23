@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f7f4" />
+  <title>Commonroom — Collaborative workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .reply-composer,.comment-composer{margin-top:12px}.reply-input,.comment-input{width:100%;resize:vertical;border:1px solid #dce5dd;border-radius:4px;padding:8px;color:var(--ink);font:11px 'DM Sans';background:#fff}.reply-composer>div,.comment-composer>div{display:flex;justify-content:flex-end;gap:10px;margin-top:7px}.reply-composer button,.comment-composer button{font-size:10px}.cancel-reply,.cancel-comment{color:#9aa49c}.send-reply,.send-comment{background:#568768;color:#fff;padding:6px 9px;border-radius:3px}.comment-reply{background:#f2f6f2;border-radius:3px;padding:8px 9px!important;margin:10px 0!important;font:11px 'DM Sans'!important;color:#68736b!important}.collection-item.active{background:#e9efea;border-radius:4px;color:var(--ink)}.empty-docs{padding:10px 9px;color:#aab2ac;font-size:11px;font-style:italic}.popover{position:fixed;top:55px;right:24px;width:300px;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 12px 35px rgba(47,65,51,.16);z-index:8;padding:16px}.popover h3{font:600 12px 'DM Sans';margin:0 0 13px}.popover p{font-size:11px;color:#7d897f;line-height:1.5;margin:0 0 12px}.share-link{display:flex;gap:6px;margin-bottom:12px}.share-link input{min-width:0;flex:1;border:1px solid var(--line);border-radius:3px;padding:7px;font:10px 'DM Mono';color:#718077}.popover-action{background:#568768;color:#fff;padding:7px 10px;border-radius:3px;font-size:10px}.notification-item{border-top:1px solid var(--line);padding:10px 0;display:flex;gap:8px;color:#657168;font-size:11px;line-height:1.4}.notification-item:first-of-type{border-top:0}.notification-item i{width:6px;height:6px;background:var(--coral);border-radius:50%;margin-top:5px;flex:none}.notification-item.read i{background:#cbd5cc}.popover-footer{display:flex;justify-content:flex-end;margin-top:8px}.hidden{display:none}
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-lockup"><div class="brand-mark">C</div><span>commonroom</span></div>
+      <div class="workspace-switcher"><span class="workspace-dot"></span><span>Product team</span><span class="chevron">⌄</span></div>
+      <div class="top-actions">
+        <button class="icon-button" id="searchButton" aria-label="Search"><span>⌕</span></button>
+        <button class="icon-button" aria-label="Notifications"><span>♧</span><i class="notification-dot"></i></button>
+        <button class="share-button" id="shareButton"><span class="share-icon">↗</span> Share</button>
+        <div class="avatar avatar-me">MC</div>
+      </div>
+    </header>
+
+    <div class="main-grid">
+      <aside class="sidebar">
+        <div class="sidebar-heading"><span>Workspace</span><button class="new-doc" id="newDocButton">＋</button></div>
+        <nav class="main-nav">
+          <button class="nav-item active"><span class="nav-icon">▤</span> My documents <span class="nav-count">4</span></button>
+          <button class="nav-item"><span class="nav-icon">☆</span> Favorites</button>
+          <button class="nav-item"><span class="nav-icon">⌁</span> Shared with me</button>
+        </nav>
+        <div class="sidebar-section">
+          <div class="sidebar-heading"><span>Collections</span><button class="subtle-button">＋</button></div>
+          <button class="collection-item"><span class="collection-color coral"></span> Product launch <span class="collection-more">···</span></button>
+          <button class="collection-item"><span class="collection-color yellow"></span> Design system <span class="collection-more">···</span></button>
+          <button class="collection-item"><span class="collection-color blue"></span> Team rituals <span class="collection-more">···</span></button>
+        </div>
+        <div class="documents-label">Recent documents</div>
+        <div class="doc-list" id="docList">
+          <button class="doc-item selected" data-doc="vision"><span class="doc-emoji">◈</span><span><strong>Product vision</strong><small>Edited just now</small></span></button>
+          <button class="doc-item" data-doc="research"><span class="doc-emoji">◌</span><span><strong>Customer research</strong><small>Edited 2h ago</small></span></button>
+          <button class="doc-item" data-doc="retro"><span class="doc-emoji">✳</span><span><strong>Q3 retro notes</strong><small>Edited yesterday</small></span></button>
+          <button class="doc-item" data-doc="brief"><span class="doc-emoji">▧</span><span><strong>Launch brief</strong><small>Edited Jul 18</small></span></button>
+        </div>
+        <div class="sidebar-footer"><button><span>♧</span> Invite teammates</button><button><span>⚙</span> Settings</button><div class="storage"><div><span>Storage</span><span>42%</span></div><div class="storage-track"><span></span></div></div></div>
+      </aside>
+
+      <main class="workspace">
+        <div class="doc-toolbar">
+          <div class="breadcrumbs"><span id="breadcrumbCollection">Product launch</span><span class="slash">/</span><span id="breadcrumbTitle">Product vision</span></div>
+          <div class="presence-stack"><div class="avatar avatar-lina">LS</div><div class="avatar avatar-jon">JP</div><div class="avatar avatar-ravi">RK</div><div class="presence-more">+2</div><span class="live-label"><i></i> 5 online</span></div>
+        </div>
+        <div class="editor-area">
+          <div class="document-meta"><span class="doc-status"><i></i> Saved to cloud</span><span class="updated-time">Last edited by Maya · 2 min ago</span></div>
+          <article class="document" id="document" contenteditable="true" spellcheck="false">
+            <div class="eyebrow">PRODUCT / 2024 — 2025</div>
+            <h1 id="documentTitle">Product vision</h1>
+            <p class="lead">We’re building the calmest place for teams to do their best work together.</p>
+            <div class="rule"></div>
+            <h2>Why now</h2>
+            <p>Good ideas are everywhere, but the context around them is scattered. Meetings, messages, and documents each hold a small piece of the picture. <mark>Commonroom brings those pieces into one shared space</mark> so teams can move from a first thought to meaningful progress without losing the thread.</p>
+            <blockquote>“The best work happens when everyone can see the shape of the problem.”<cite>— Maya Chen, co-founder</cite></blockquote>
+            <h2>Our north star</h2>
+            <p>Make collaboration feel less like coordination and more like momentum. Every interaction should leave the team with more clarity than it had before.</p>
+            <div class="principles"><div><span>01</span><strong>Make room for thinking</strong><p>Quiet by default. Rich when it matters.</p></div><div><span>02</span><strong>Keep the thread</strong><p>Context should travel with the work.</p></div><div><span>03</span><strong>Move with care</strong><p>Fast decisions, thoughtfully made.</p></div></div>
+            <p class="closing">This is the standard we’re building toward, one small moment of clarity at a time.</p>
+          </article>
+          <div class="editor-cursor"><span>Lina</span></div>
+        </div>
+        <div class="format-bar"><button data-command="bold"><b>B</b></button><button data-command="italic"><i>I</i></button><button data-command="underline"><u>U</u></button><span></span><button data-command="insertUnorderedList">☷</button><button data-command="formatBlock" data-value="blockquote">❝</button><span></span><button id="commentSelection">＋ <em>Comment</em></button></div>
+      </main>
+
+      <aside class="right-panel">
+        <div class="panel-tabs"><button class="panel-tab active" data-panel="comments">Comments <span>3</span></button><button class="panel-tab" data-panel="history">History</button></div>
+        <section id="commentsPanel" class="panel-content">
+          <div class="filter-row"><span>Open comments</span><button class="filter-button">All threads ⌄</button></div>
+          <div class="comment-thread highlighted"><div class="comment-head"><div class="avatar avatar-lina small">LS</div><div><strong>Lina Santos</strong><small>8 min ago</small></div><button class="more-button">···</button></div><p>“Calmest” is a lovely ambition. Can we make this a little more tangible for the launch narrative?</p><div class="comment-actions"><button class="resolve-button">✓ Resolve</button><button>↩ Reply</button></div></div>
+          <div class="comment-thread"><div class="comment-head"><div class="avatar avatar-jon small">JP</div><div><strong>Jon Park</strong><small>Yesterday</small></div><button class="more-button">···</button></div><p>Should “context” include decisions made outside Commonroom? That feels important for the import story.</p><div class="comment-actions"><button class="resolve-button">✓ Resolve</button><button>↩ Reply</button></div></div>
+          <div class="comment-thread"><div class="comment-head"><div class="avatar avatar-me small">MC</div><div><strong>Maya Chen</strong><small>Jul 18</small></div><button class="more-button">···</button></div><p>Love the three principles. Let’s carry them into the team rituals page.</p><div class="comment-actions"><button class="resolve-button">✓ Resolve</button><button>↩ Reply</button></div></div>
+          <button class="add-comment" id="addComment"><span>＋</span> Add a comment</button>
+        </section>
+        <section id="historyPanel" class="panel-content hidden"><div class="history-header"><span>Version history</span><button>Filter ⌄</button></div><div class="history-item current"><div class="version-dot"></div><div><strong>Current version</strong><small>Today, 10:42 AM · Maya Chen</small><p>Updated north star language</p></div></div><div class="history-item"><div class="version-dot"></div><div><strong>Monday, Jul 22</strong><small>4:18 PM · Lina Santos</small><p>Added “Why now” section</p></div></div><div class="history-item"><div class="version-dot"></div><div><strong>Friday, Jul 19</strong><small>11:06 AM · Jon Park</small><p>Reworked product principles</p></div></div><div class="history-item"><div class="version-dot"></div><div><strong>Thursday, Jul 18</strong><small>9:30 AM · Maya Chen</small><p>Created this document</p></div></div><button class="restore-button" id="restoreButton">Restore selected version</button></section>
+      </aside>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <div class="popover hidden" id="sharePopover"><h3>Share this document</h3><p>Anyone on your Product team with the link can view this document.</p><div class="share-link"><input id="shareLink" readonly value="commonroom.local/product-vision" /><button class="popover-action" id="copyLink">Copy</button></div><div class="popover-footer"><button id="closeShare">Done</button></div></div>
+  <div class="popover hidden" id="notificationPopover"><h3>Notifications</h3><div class="notification-item"><i></i><span><strong>Lina</strong> replied to a comment on Product vision<br /><small>8 minutes ago</small></span></div><div class="notification-item"><i></i><span><strong>Jon</strong> shared Customer research with you<br /><small>Yesterday</small></span></div><div class="notification-item"><i></i><span><strong>Maya</strong> restored a previous version<br /><small>Yesterday</small></span></div><div class="popover-footer"><button id="markNotificationsRead">Mark all as read</button></div></div>
+  <div class="search-overlay hidden" id="searchOverlay"><div class="search-box"><button class="close-search" id="closeSearch">×</button><span>⌕</span><input id="searchInput" placeholder="Search your workspace" autofocus /><small>ESC</small></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
