@@ -1,0 +1,1 @@
+{ "extends": "../../tsconfig.base.json", "compilerOptions": { "outDir": "dist", "rootDir": "src", "declaration": true, "baseUrl": ".", "paths": { "@commonroom/collaboration-engine": ["../collaboration-engine/src/index.ts"] } }, "include": ["src"] }

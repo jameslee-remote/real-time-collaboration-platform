@@ -1,6 +1,20 @@
 # Commonroom
 
-A collaborative document workspace prototype inspired by Google Docs. Commonroom focuses on calm, context-rich teamwork with shared documents, presence, comments, and version history.
+A full-stack collaborative document platform foundation inspired by Google Docs. The repository now includes a Next.js client, Node.js WebSocket gateway, TypeScript collaboration engine, PostgreSQL event store, and Java/Spring permissions service.
+
+## Full-stack setup
+
+Requirements: Node.js 20+, Docker Desktop, and Java 21/Maven for the permissions service.
+
+```powershell
+npm install
+Copy-Item .env.example .env
+docker compose up -d
+npm run dev:gateway
+npm run dev:web
+```
+
+Open `http://localhost:3000`. The Next.js landing screen links to the migrated workspace at `/prototype/`. Run the Java service separately with `mvn -f services/permissions spring-boot:run`.
 
 ## Run locally
 
@@ -28,13 +42,17 @@ Then visit `http://localhost:4173`.
 
 ## Project structure
 
-- `index.html` - application markup and document content
-- `styles.css` - responsive visual system and layout
-- `app.js` - local interaction behavior
+- `apps/web` - Next.js App Router client and migrated prototype assets
+- `apps/gateway` - WebSocket document rooms and operation broadcast
+- `packages/collaboration-engine` - versioned document operations and OT primitives
+- `packages/event-store` - PostgreSQL event persistence adapter
+- `services/permissions` - Spring Boot permission checks
+- `infra/postgres/migrations` - documents, events, comments, and permissions schema
+- `index.html`, `styles.css`, `app.js` - original dependency-free prototype
 
 ## Collaboration architecture
 
-The current version is a front-end prototype with local interaction state. The intended production architecture is:
+The project architecture is:
 
 ```text
 Next.js client
@@ -48,20 +66,19 @@ Event store
 PostgreSQL
 ```
 
-A production implementation can add:
+The current foundation includes:
 
-- Operational Transformation or CRDT-based editing
-- WebSocket rooms per document
-- Event-sourced document operations and version snapshots
-- Presence heartbeats with connection expiry
-- Comment and permission APIs
-- Redis or another shared pub/sub layer for horizontal WebSocket scaling
-- PostgreSQL persistence for users, documents, operations, comments, and audit history
+- Operational Transformation primitives and WebSocket rooms per document
+- Event-sourced document operations persisted in PostgreSQL
+- Redis included in Docker Compose for future horizontal gateway scaling
+- Comment and permission tables, with Java role checks for viewer, commenter, editor, and owner
 
 ## Validation
 
-The current JavaScript passes:
+Validation:
 
 ```powershell
 node --check app.js
+npm run typecheck
+npm run build
 ```

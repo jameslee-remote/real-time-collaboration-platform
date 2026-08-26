@@ -1,0 +1,20 @@
+{
+  "name": "commonroom-collaboration-platform",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev:web\" \"npm run dev:gateway\"",
+    "dev:web": "npm --workspace apps/web run dev",
+    "dev:gateway": "npm --workspace apps/gateway run dev",
+    "build": "npm run build:web && npm run build:gateway",
+    "build:web": "npm --workspace apps/web run build",
+    "build:gateway": "npm --workspace apps/gateway run build",
+    "typecheck": "npm run build:engine && npm run build:store && npm run typecheck:gateway",
+    "build:engine": "npm --workspace packages/collaboration-engine run build",
+    "build:store": "npm --workspace packages/event-store run build",
+    "typecheck:engine": "npm --workspace packages/collaboration-engine run typecheck",
+    "typecheck:store": "npm --workspace packages/event-store run typecheck",
+    "typecheck:gateway": "npm --workspace apps/gateway run typecheck"
+  },
+  "workspaces": ["apps/*", "packages/*"],
+  "devDependencies": { "concurrently": "^9.1.2", "typescript": "^5.7.3" }
+}
